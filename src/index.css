@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest: #123C2F;
+  --color-navy: #102A43;
+  --color-solar: #FFC928;
+  --color-warm-orange: #F28C28;
+  --color-soft-white: #F8FAF7;
+  --color-light-green: #DDEBDD;
+
+  --bg-primary: #F8FAF7;
+  --bg-secondary: #DDEBDD;
+  --bg-card: #FFFFFF;
+  --text-primary: #102A43;
+  --text-secondary: #123C2F;
+  --border-subtle: rgba(18, 60, 47, 0.14);
+}
+
+html.dark {
+  --bg-primary: #091B2C;
+  --bg-secondary: #102A43;
+  --bg-card: #112E3E;
+  --text-primary: #F8FAF7;
+  --text-secondary: #DDEBDD;
+  --border-subtle: rgba(221, 235, 221, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html[dir='rtl'] body {
+    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    line-height: 1.8;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Outfit', 'Cairo', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] h4 {
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FFC928;
+    outline-offset: 3px;
+  }
+}
+
+.glass-surface {
+  background: rgba(248, 250, 247, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.dark .glass-surface {
+  background: rgba(16, 42, 67, 0.82);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Swiper custom pagination alignment */
+.swiper-pagination-bullet {
+  background: #123C2F !important;
+  opacity: 0.35 !important;
+}
+
+html.dark .swiper-pagination-bullet {
+  background: #DDEBDD !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #F28C28 !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

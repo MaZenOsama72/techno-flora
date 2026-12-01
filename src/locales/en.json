@@ -1,0 +1,461 @@
+{
+  "seo": {
+    "title": "Techno Flora — Smart Flower | Dual-Axis Solar Tracking System in Egypt",
+    "description": "Discover Smart Flower by Techno Flora: a nature-inspired dual-axis solar tracking system in Egypt featuring 12 automatic petals, wind protection, and approx. 2.5 kW rated capacity."
+  },
+  "common": {
+    "brandName": "TECHNO FLORA",
+    "productName": "Smart Flower",
+    "brandLine": "Where Nature Meets Smart Energy.",
+    "skipToContent": "Skip to main content",
+    "getQuote": "Get a Quote",
+    "exploreProduct": "Explore Smart Flower",
+    "imageComingSoon": "Image coming soon",
+    "videoComingSoon": "Video coming soon",
+    "placeholderNotice": "Placeholder",
+    "learnMore": "Request Details",
+    "switchToArabic": "العربية",
+    "switchToEnglish": "EN",
+    "toggleThemeLight": "Switch to light theme",
+    "toggleThemeDark": "Switch to dark theme",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "whatsappFloatLabel": "Chat with Techno Flora on WhatsApp",
+    "scrollTop": "Back to top"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "howItWorks": "How It Works",
+    "features": "Features",
+    "specs": "Specifications",
+    "applications": "Applications",
+    "gallery": "Gallery",
+    "team": "Our Team",
+    "contact": "Contact"
+  },
+  "images": {
+    "heroOpenAlt": "Smart Flower solar tracking system by Techno Flora with 12 open photovoltaic petals standing on green grass",
+    "openPetalsAlt": "Front view of the Smart Flower 12-petal solar array fully unfolded to capture sunlight",
+    "sideViewAlt": "Side angle view of the Smart Flower dual-axis solar tracker mounted on its pedestal base",
+    "trackingMechanismAlt": "Smart Flower angled orientation illustrating dual-axis horizontal and vertical solar tracking",
+    "comingSoonAlt": "Smart Flower visual placeholder — image coming soon",
+    "teamPhotoAlt": "Techno Flora engineering team placeholder"
+  },
+  "hero": {
+    "badge": "Smart Solar Flower • Egypt",
+    "headline": "Power That Blooms With The Sun.",
+    "subtext": "Discover a smarter solar solution inspired by nature, designed to follow the sun and transform sunlight into clean energy.",
+    "primaryCta": "Get a Quote",
+    "secondaryCta": "Explore Smart Flower",
+    "highlights": {
+      "petalsValue": "12",
+      "petalsLabel": "Solar Petals",
+      "trackingValue": "Dual-Axis",
+      "trackingLabel": "Horizontal & Vertical",
+      "capacityValue": "~2.5 kW",
+      "capacityLabel": "Rated Capacity"
+    }
+  },
+  "about": {
+    "eyebrow": "About Smart Flower",
+    "title": "Biomimetic Solar Engineering Inspired by Nature",
+    "subtitle": "Just as a sunflower turns gracefully toward daylight, Smart Flower combines intelligent dual-axis tracking and automatic protection in one self-contained, movable solar system.",
+    "storyParagraph": "Developed by Techno Flora, Smart Flower is an intelligent solar energy system designed to optimize solar orientation from sunrise to sunset. Its 12 photovoltaic petals open automatically in the morning, track the sun horizontally and vertically throughout the day, monitor wind conditions for safety, and fold closed automatically at sunset.",
+    "captionTag": "Side Profile • Dual-Axis Pedestal",
+    "points": [
+      {
+        "title": "12 Solar Petals",
+        "description": "Twelve petal-shaped solar modules unfold into an architectural flower array for clean energy capture."
+      },
+      {
+        "title": "Dual-Axis Solar Tracking",
+        "description": "Combined horizontal and vertical movement keeps the petals oriented toward the sun across the day."
+      },
+      {
+        "title": "Automatic Sunrise & Sunset Cycle",
+        "description": "Opens automatically in the morning to begin generation and closes smoothly at sunset."
+      },
+      {
+        "title": "Wind Monitoring & Intelligent Control",
+        "description": "Integrated wind-speed and sunlight sensors feed an intelligent control unit that triggers safety protection when required."
+      },
+      {
+        "title": "Approx. 2.5 kW Rated Capacity",
+        "description": "Engineered around an approximate 2.5 kW rated system capacity suited for residential, commercial, and demonstration sites."
+      },
+      {
+        "title": "Movable Structure",
+        "description": "Portable ground-mounted pedestal architecture designed to simplify installation and future relocation."
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "How It Works",
+    "title": "Five Intelligent Stages From Sunrise to Sunset",
+    "subtitle": "Every daily cycle is managed automatically through sunlight sensing, dual-axis movement, and wind-speed safety response.",
+    "petalAnimationTitle": "Interactive Bloom Sequence",
+    "petalAnimationSubtitle": "Scroll or use the controls below to preview how the 12 solar petals unfold, track, and fold for protection.",
+    "controls": {
+      "open": "Morning Open",
+      "track": "Sun Tracking",
+      "wind": "Wind Safety",
+      "close": "Sunset Close"
+    },
+    "diagramsTitle": "Operating Mechanism Diagrams",
+    "diagrams": {
+      "horizontal": {
+        "title": "Horizontal Tracking",
+        "desc": "East-to-west rotation follows the sun's azimuth path."
+      },
+      "vertical": {
+        "title": "Vertical Tracking",
+        "desc": "Elevation tilt adjusts continuously to sun altitude."
+      },
+      "openClose": {
+        "title": "Petal Open & Close",
+        "desc": "12 petals unfold at dawn and fold securely at dusk."
+      },
+      "wind": {
+        "title": "Wind Protection",
+        "desc": "Wind sensors trigger automated protective positioning."
+      }
+    },
+    "steps": [
+      {
+        "number": "01",
+        "title": "Automatic Opening",
+        "description": "The 12 solar petals automatically unfold in the morning as daylight begins to start the daily operating cycle."
+      },
+      {
+        "number": "02",
+        "title": "Dual-Axis Sun Tracking",
+        "description": "The system follows the sun using coordinated horizontal and vertical movement to maintain favorable orientation toward sunlight."
+      },
+      {
+        "number": "03",
+        "title": "Intelligent Energy Generation",
+        "description": "The unfolded photovoltaic petals capture direct sunlight and convert it into clean electrical energy via intelligent control."
+      },
+      {
+        "number": "04",
+        "title": "Wind Protection",
+        "description": "Wind-speed sensors continuously monitor surrounding conditions and trigger the configured safety response when winds demand protection."
+      },
+      {
+        "number": "05",
+        "title": "Automatic Closing",
+        "description": "At sunset, the system automatically folds its petals closed into a compact resting posture overnight."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Key Features",
+    "title": "Engineered for Intelligence, Aesthetics, and Resilience",
+    "subtitle": "Six core capabilities unite clean-energy performance with a landmark architectural silhouette.",
+    "items": [
+      {
+        "title": "Enhanced Solar Energy Collection",
+        "description": "Dual-axis tracking helps maintain an optimal angle toward incoming sunlight throughout daylight hours."
+      },
+      {
+        "title": "Intelligent Dual-Axis Tracking",
+        "description": "Smooth horizontal and vertical articulation aligns the array with the sun's changing position across seasons."
+      },
+      {
+        "title": "Smart Automatic Operation",
+        "description": "Automated morning deployment, continuous sunlight tracking, and sunset folding managed by an intelligent control unit."
+      },
+      {
+        "title": "Wind Protection System",
+        "description": "Integrated wind-speed monitoring triggers automated safety positioning during strong wind conditions."
+      },
+      {
+        "title": "Easy Installation & Mobility",
+        "description": "A self-contained movable structure designed to streamline site deployment and allow relocation when needed."
+      },
+      {
+        "title": "Nature-Inspired Design",
+        "description": "A distinctive sunflower-inspired form that turns clean power generation into a visible sustainability statement."
+      }
+    ]
+  },
+  "specs": {
+    "eyebrow": "Technical Specifications",
+    "title": "Verified System Overview",
+    "subtitle": "Core architectural and operational specifications for Smart Flower by Techno Flora.",
+    "note": "Only verified system attributes are listed below. Detailed site-specific electrical sizing is shared during technical consultation.",
+    "columns": {
+      "parameter": "Specification",
+      "value": "Smart Flower"
+    },
+    "rows": [
+      { "label": "Product", "value": "Smart Flower" },
+      { "label": "Brand", "value": "Techno Flora" },
+      { "label": "Solar Petals", "value": "12" },
+      { "label": "Tracking", "value": "Dual-Axis" },
+      { "label": "Movement", "value": "Horizontal & Vertical" },
+      { "label": "Rated Power", "value": "Approx. 2.5 kW" },
+      { "label": "Operation", "value": "Automatic" },
+      { "label": "Sensors", "value": "Sunlight & Wind" },
+      { "label": "Structure", "value": "Movable / Portable" },
+      { "label": "Closing", "value": "Automatic" }
+    ]
+  },
+  "applications": {
+    "eyebrow": "Applications",
+    "title": "Clean Solar Power Where Visibility and Versatility Matter",
+    "subtitle": "Designed for homes, campuses, hospitality destinations, public spaces, and off-grid sites across Egypt and regional markets.",
+    "items": [
+      {
+        "title": "Residential Buildings",
+        "description": "Provides clean supplemental power for villas and residential compounds while elevating architectural curb appeal without cluttering roofs."
+      },
+      {
+        "title": "Schools",
+        "description": "Turns clean electricity generation into a living STEM demonstration that educates students on solar tracking and sustainability."
+      },
+      {
+        "title": "Universities",
+        "description": "Ideal for engineering campuses, sustainability hubs, and research parks showcasing smart renewable energy systems."
+      },
+      {
+        "title": "Hotels & Resorts",
+        "description": "Pairs eco-conscious hospitality branding with scenic outdoor clean power generation for eco-lodges and coastal resorts."
+      },
+      {
+        "title": "Public Parks",
+        "description": "Blends naturally into landscaped green spaces to power lighting, Wi-Fi hubs, or visitor amenities cleanly."
+      },
+      {
+        "title": "EV Charging Stations",
+        "description": "Creates an unmistakable clean-mobility landmark alongside electric vehicle charging points at commercial and public hubs."
+      },
+      {
+        "title": "Commercial Facilities",
+        "description": "Helps offices, showrooms, and business parks reduce conventional grid reliance while visibly demonstrating ESG commitment."
+      },
+      {
+        "title": "Remote Areas Without Reliable Electricity",
+        "description": "Movable ground installation supports clean power access in off-grid locations, agricultural sites, and remote outposts."
+      }
+    ]
+  },
+  "comparison": {
+    "eyebrow": "Honest Engineering Comparison",
+    "title": "Smart Flower vs. Traditional Fixed Solar Panels",
+    "subtitle": "Choosing the right solar architecture depends on your site, budget, and goals. Here is a balanced comparison.",
+    "columns": {
+      "criterion": "Comparison Factor",
+      "smartFlower": "Smart Flower (Techno Flora)",
+      "traditional": "Traditional Fixed Panels"
+    },
+    "rows": [
+      {
+        "criterion": "Solar Tracking",
+        "smartFlower": "Dual-axis horizontal and vertical tracking follows the sun throughout the day.",
+        "traditional": "Fixed tilt and azimuth; optimal angle occurs only near solar noon."
+      },
+      {
+        "criterion": "Design & Appearance",
+        "smartFlower": "Sculptural sunflower-inspired form that serves as a visible architectural centerpiece.",
+        "traditional": "Utilitarian rectangular arrays suited for rooftops or dedicated ground racks."
+      },
+      {
+        "criterion": "Installation Requirements",
+        "smartFlower": "Compact ground-mounted unit with streamlined deployment without altering roofs.",
+        "traditional": "Requires roof structure assessment and racking or larger ground mounting frames."
+      },
+      {
+        "criterion": "Mobility",
+        "smartFlower": "Movable / portable structure that can be relocated to a new site if needed.",
+        "traditional": "Semi-permanent installation; relocating mounted rooftop arrays is labor-intensive."
+      },
+      {
+        "criterion": "Automatic Operation",
+        "smartFlower": "Automatic morning opening, sunset closing, and wind-speed safety response.",
+        "traditional": "Passive operation; always exposed to weather and requires no moving parts."
+      },
+      {
+        "criterion": "Energy Collection Potential",
+        "smartFlower": "Maintains favorable sun orientation across morning and late-afternoon hours.",
+        "traditional": "Well-suited for high-capacity scaling; lower upfront cost per kW on large roofs."
+      },
+      {
+        "criterion": "Space Utilization & Scale",
+        "smartFlower": "Uses a single compact pedestal footprint on the ground; ideal for ~2.5 kW showcase or distributed units.",
+        "traditional": "Uses otherwise unused roof area and scales more cost-effectively for large industrial loads."
+      }
+    ]
+  },
+  "performance": {
+    "eyebrow": "Performance & Sustainability",
+    "title": "Clean Energy Designed Around Smart Orientation",
+    "subtitle": "Smart Flower focuses on reliable renewable power generation, reduced dependence on conventional grid electricity, and visible environmental stewardship.",
+    "powerCard": {
+      "label": "Rated Capacity (Approx.)",
+      "unit": "kW",
+      "caption": "Self-contained dual-axis solar system designed for clean, decentralized electricity generation."
+    },
+    "referenceClaim": {
+      "badge": "Reference Claim",
+      "value": "Up to 40%",
+      "title": "Target / Reference Energy Collection Potential",
+      "disclaimer": "Target / reference claim, to be verified against a fixed-panel baseline under comparable operating conditions."
+    },
+    "benefits": [
+      {
+        "title": "Clean Energy Production",
+        "description": "Converts abundant Egyptian sunlight into renewable electrical power without fuel consumption or operating emissions."
+      },
+      {
+        "title": "Reduced Grid Dependence",
+        "description": "Supports lower reliance on conventional electricity networks for homes, campuses, and commercial sites."
+      },
+      {
+        "title": "Potential Bill Savings",
+        "description": "Generating clean solar electricity on-site can help offset conventional electricity usage over time (actual savings depend on tariff, load profile, and site conditions)."
+      },
+      {
+        "title": "Sustainable Innovation",
+        "description": "Combines smart sensors, automatic protection, and biomimetic design to encourage broader adoption of solar technology."
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Product Gallery",
+    "title": "Explore Smart Flower From Every Angle",
+    "subtitle": "View real product imagery and upcoming media categories across every stage of operation.",
+    "categories": {
+      "all": "All Media",
+      "overview": "Product Overview",
+      "openPetals": "Open Petals",
+      "closedPetals": "Closed Petals",
+      "sideView": "Side View",
+      "trackingMechanism": "Solar Tracking Mechanism",
+      "installation": "Installation",
+      "demonstration": "Project Demonstration",
+      "videos": "Real Operating Videos"
+    },
+    "items": {
+      "overview": "Smart Flower — Full Open Product Overview",
+      "openPetals": "12 Photovoltaic Petals in Open Position",
+      "closedPetals": "Closed Petals Resting Posture — Image coming soon",
+      "sideView": "Side View & Ground Pedestal Architecture",
+      "trackingMechanism": "Dual-Axis Tracking & Tilted Orientation",
+      "installation": "Site Installation Process — Image coming soon",
+      "demonstration": "Live Project Demonstration — Image coming soon",
+      "videos": "Real Operating Videos — Video coming soon"
+    },
+    "openLightbox": "Inspect full view",
+    "emptyCategory": "No items in this category yet."
+  },
+  "team": {
+    "eyebrow": "About Techno Flora",
+    "title": "Engineering a Greener Tomorrow.",
+    "subtitle": "An Egyptian renewable energy engineering initiative turning nature-inspired concepts into commercial clean-energy technology.",
+    "missionLabel": "Our Mission",
+    "missionText": "Techno Flora aims to combine renewable energy, intelligent engineering, and nature-inspired design to develop innovative solutions that contribute to a more sustainable future.",
+    "visionLabel": "Our Vision",
+    "visionText": "To contribute to the future of clean energy through creative engineering, smart technology, and sustainable innovation.",
+    "photoLabel": "Techno Flora Team",
+    "photoPlaceholder": "Team photo coming soon"
+  },
+  "distribution": {
+    "eyebrow": "Distribution & Availability",
+    "title": "Expanding Access Across Egypt",
+    "subtitle": "Official distribution points and authorized regional partners are currently being finalized. Direct inquiries and quotations are handled centrally by Techno Flora.",
+    "locationTba": "Location to be announced",
+    "addressTba": "Official address will be published once finalized.",
+    "availabilityInquiry": "Available via direct inquiry & quotation",
+    "inquireButton": "Inquire About Availability",
+    "slots": {
+      "slot1": {
+        "region": "Distribution Hub 01",
+        "governorate": "Governorate / Region — To be announced"
+      },
+      "slot2": {
+        "region": "Distribution Hub 02",
+        "governorate": "Governorate / Region — To be announced"
+      },
+      "slot3": {
+        "region": "Distribution Hub 03",
+        "governorate": "Governorate / Region — To be announced"
+      }
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Customer Feedback",
+    "title": "Partner & Client Stories",
+    "subtitle": "Verified feedback from Smart Flower deployments, institutions, and partners will appear here as installations are completed.",
+    "placeholderBadge": "Verified Placeholder",
+    "items": [
+      {
+        "quote": "Customer testimonial placeholder — verified client experience and installation feedback will be published here once project deployments are finalized.",
+        "author": "Client Name — To Be Announced",
+        "role": "Residential Installation • Placeholder"
+      },
+      {
+        "quote": "Institution testimonial placeholder — feedback from partner universities, schools, or sustainability facilities will be added following live commissioning.",
+        "author": "Partner Institution — To Be Announced",
+        "role": "Educational / Commercial Site • Placeholder"
+      },
+      {
+        "quote": "Commercial & hospitality testimonial placeholder — verified partner insights on Smart Flower aesthetics and daily operation will be featured here.",
+        "author": "Organization Name — To Be Announced",
+        "role": "Hospitality / Clean Mobility • Placeholder"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact & Get a Quote",
+    "title": "Bring Smart Flower to Your Project",
+    "subtitle": "Request a consultation, technical discussion, or commercial quotation directly from the Techno Flora team.",
+    "directTitle": "Direct Channels",
+    "directSubtitle": "Reach us by phone, WhatsApp, email, or TikTok for rapid assistance.",
+    "labels": {
+      "email": "Email",
+      "phone": "Mobile Phone",
+      "whatsapp": "WhatsApp",
+      "tiktok": "TikTok"
+    },
+    "whatsappCta": "Message on WhatsApp",
+    "form": {
+      "title": "Request a Quotation",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "e.g. 01127734163 or +201127734163",
+      "emailLabel": "Email Address (Optional)",
+      "emailPlaceholder": "name@example.com",
+      "messageLabel": "Project Details / Message",
+      "messagePlaceholder": "Tell us about your location, intended application, and inquiry details...",
+      "submit": "Send Inquiry",
+      "submitting": "Sending Inquiry...",
+      "successTitle": "Inquiry Sent Successfully",
+      "successBody": "Thank you for contacting Techno Flora. Our team has received your inquiry and will respond shortly.",
+      "sendAnother": "Send another inquiry",
+      "errorTitle": "Unable to Send Online Right Now",
+      "errorFallbackBody": "Your inquiry could not be submitted via the web form at this moment. You can send it directly to our team via WhatsApp right now.",
+      "missingKeyBody": "Online form delivery is not configured on this preview yet. Please contact Techno Flora directly via WhatsApp or email.",
+      "whatsappFallback": "Send via WhatsApp Instead",
+      "errors": {
+        "nameRequired": "Please enter your full name.",
+        "nameMin": "Name must be at least 2 characters.",
+        "phoneRequired": "Please enter your phone number.",
+        "phoneInvalid": "Please enter a valid Egyptian or international phone number.",
+        "emailInvalid": "Please enter a valid email address.",
+        "messageRequired": "Please enter your message or project details.",
+        "messageMin": "Please write at least 10 characters so we can assist you properly."
+      }
+    }
+  },
+  "footer": {
+    "description": "Techno Flora engineers Smart Flower, a nature-inspired dual-axis solar tracking system designed for clean, intelligent energy.",
+    "quickLinks": "Navigation",
+    "contactTitle": "Contact",
+    "socialTitle": "Follow Techno Flora",
+    "copyright": "© {{year}} Techno Flora. All rights reserved.",
+    "madeIn": "Smart Flower Solar Technology • Egypt"
+  }
+}
