@@ -17,7 +17,7 @@ export const Comparison: React.FC = () => {
   return (
     <section
       id="comparison"
-      className="py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
+      className="py-16 sm:py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading

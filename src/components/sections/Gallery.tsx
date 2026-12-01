@@ -41,7 +41,7 @@ export const Gallery: React.FC = () => {
   return (
     <section
       id="gallery"
-      className="py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
+      className="py-16 sm:py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -54,7 +54,7 @@ export const Gallery: React.FC = () => {
         <div
           role="tablist"
           aria-label={t('gallery.title')}
-          className="flex flex-wrap items-center justify-center gap-2 mb-10"
+          className="flex flex-nowrap overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap items-center justify-start sm:justify-center gap-2 mb-8 sm:mb-10"
         >
           {GALLERY_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category;
@@ -65,7 +65,7 @@ export const Gallery: React.FC = () => {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+                className={`shrink-0 whitespace-nowrap min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
                   isSelected
                     ? 'bg-forest text-softwhite border-forest dark:bg-solar dark:text-navy dark:border-solar shadow-sm'
                     : 'bg-white dark:bg-navy text-navy/80 dark:text-lightgreen/85 border-forest/15 dark:border-lightgreen/20 hover:border-solar'
@@ -109,7 +109,7 @@ export const Gallery: React.FC = () => {
                         type="button"
                         onClick={() => openImageInLightbox(item)}
                         aria-label={`${t('gallery.openLightbox')}: ${t(item.captionKey)}`}
-                        className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy/85 text-softwhite hover:bg-solar hover:text-navy text-xs font-semibold backdrop-blur-sm transition-colors"
+                        className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-navy/85 text-softwhite hover:bg-solar hover:text-navy text-xs font-semibold backdrop-blur-sm transition-colors"
                       >
                         <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{t('gallery.openLightbox')}</span>

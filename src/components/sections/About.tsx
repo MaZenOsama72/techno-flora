@@ -26,7 +26,7 @@ export const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="py-20 lg:py-28 bg-lightgreen/40 dark:bg-navy border-y border-forest/10 dark:border-lightgreen/10"
+      className="py-16 sm:py-20 lg:py-28 bg-lightgreen/40 dark:bg-navy border-y border-forest/10 dark:border-lightgreen/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -54,7 +54,7 @@ export const About: React.FC = () => {
                 decoding="async"
                 className="w-full h-auto aspect-[1377/742] object-contain bg-softwhite dark:bg-navy-deep"
               />
-              <div className="px-5 py-3 bg-white/95 dark:bg-navy-light/70 border-t border-forest/10 dark:border-lightgreen/15 flex items-center justify-between text-xs sm:text-sm">
+              <div className="px-4 sm:px-5 py-3 bg-white/95 dark:bg-navy-light/70 border-t border-forest/10 dark:border-lightgreen/15 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                 <span className="font-semibold text-forest dark:text-solar">
                   {t('about.captionTag')}
                 </span>

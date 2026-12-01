@@ -361,52 +361,6 @@
     "photoLabel": "Techno Flora Team",
     "photoPlaceholder": "Team photo coming soon"
   },
-  "distribution": {
-    "eyebrow": "Distribution & Availability",
-    "title": "Expanding Access Across Egypt",
-    "subtitle": "Official distribution points and authorized regional partners are currently being finalized. Direct inquiries and quotations are handled centrally by Techno Flora.",
-    "locationTba": "Location to be announced",
-    "addressTba": "Official address will be published once finalized.",
-    "availabilityInquiry": "Available via direct inquiry & quotation",
-    "inquireButton": "Inquire About Availability",
-    "slots": {
-      "slot1": {
-        "region": "Distribution Hub 01",
-        "governorate": "Governorate / Region — To be announced"
-      },
-      "slot2": {
-        "region": "Distribution Hub 02",
-        "governorate": "Governorate / Region — To be announced"
-      },
-      "slot3": {
-        "region": "Distribution Hub 03",
-        "governorate": "Governorate / Region — To be announced"
-      }
-    }
-  },
-  "testimonials": {
-    "eyebrow": "Customer Feedback",
-    "title": "Partner & Client Stories",
-    "subtitle": "Verified feedback from Smart Flower deployments, institutions, and partners will appear here as installations are completed.",
-    "placeholderBadge": "Verified Placeholder",
-    "items": [
-      {
-        "quote": "Customer testimonial placeholder — verified client experience and installation feedback will be published here once project deployments are finalized.",
-        "author": "Client Name — To Be Announced",
-        "role": "Residential Installation • Placeholder"
-      },
-      {
-        "quote": "Institution testimonial placeholder — feedback from partner universities, schools, or sustainability facilities will be added following live commissioning.",
-        "author": "Partner Institution — To Be Announced",
-        "role": "Educational / Commercial Site • Placeholder"
-      },
-      {
-        "quote": "Commercial & hospitality testimonial placeholder — verified partner insights on Smart Flower aesthetics and daily operation will be featured here.",
-        "author": "Organization Name — To Be Announced",
-        "role": "Hospitality / Clean Mobility • Placeholder"
-      }
-    ]
-  },
   "contact": {
     "eyebrow": "Contact & Get a Quote",
     "title": "Bring Smart Flower to Your Project",

@@ -16,8 +16,11 @@ export const HowItWorks: React.FC = () => {
   const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const headTiltRef = useRef<SVGGElement | null>(null);
   const petalsGroupRef = useRef<SVGGElement | null>(null);
   const sunOrbRef = useRef<SVGCircleElement | null>(null);
+  const windLinesRef = useRef<SVGGElement | null>(null);
+  const scrollTweenRef = useRef<gsap.core.Tween | null>(null);
   const [activeMode, setActiveMode] = useState<PetalMode>('open');
 
   const steps = t('howItWorks.steps', { returnObjects: true }) as Array<{
@@ -27,36 +30,54 @@ export const HowItWorks: React.FC = () => {
   }>;
 
   const animatePetalsTo = (mode: PetalMode, instant = false) => {
+    const headTilt = headTiltRef.current;
     const group = petalsGroupRef.current;
     const sunOrb = sunOrbRef.current;
-    if (!group) return;
+    const windLines = windLinesRef.current;
+    if (!headTilt || !group) return;
+
+    // Cancel any active ScrollTrigger or prior tween so manual states stay crisp
+    if (scrollTweenRef.current) {
+      scrollTweenRef.current.scrollTrigger?.kill();
+      scrollTweenRef.current.kill();
+      scrollTweenRef.current = null;
+    }
 
     const petalNodes = group.querySelectorAll<SVGGElement>('[data-petal]');
+    gsap.killTweensOf([headTilt, petalNodes, sunOrb, windLines]);
+
     const duration = instant || prefersReducedMotion ? 0 : 0.75;
+    const stagger = instant || prefersReducedMotion ? 0 : 0.02;
+
+    // Always pivot headTilt around (0,0) of its symmetric anchor circle & petals around (0,0) base
+    gsap.set(headTilt, { transformOrigin: '50% 50%' });
+    gsap.set(petalNodes, { transformOrigin: '50% 100%' });
 
     if (mode === 'close') {
       gsap.to(petalNodes, {
-        scaleY: 0.45,
-        scaleX: 0.72,
-        rotation: (i: number) => (i % 2 === 0 ? 8 : -8),
-        opacity: 0.88,
+        scaleY: 0.68,
+        scaleX: 0.78,
+        rotation: (i: number) => (i % 2 === 0 ? 3.5 : -3.5),
+        opacity: 0.9,
         duration,
         ease: 'power2.inOut',
-        stagger: instant || prefersReducedMotion ? 0 : 0.025,
+        stagger,
       });
-      gsap.to(group, { rotation: 0, y: 8, duration, ease: 'power2.out' });
-      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 36, cy: 175 }, opacity: 0.35, duration });
+      gsap.to(headTilt, { rotation: 0, duration, ease: 'power2.inOut' });
+      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 46, cy: 114 }, opacity: 0.45, duration });
+      if (windLines) gsap.to(windLines, { opacity: 0, duration: duration * 0.6 });
     } else if (mode === 'wind') {
       gsap.to(petalNodes, {
-        scaleY: 0.62,
-        scaleX: 0.85,
-        rotation: (i: number) => i * 6 - 33,
-        opacity: 0.92,
+        scaleY: 0.78,
+        scaleX: 0.86,
+        rotation: (i: number) => (i - 5.5) * 3.5,
+        opacity: 0.95,
         duration,
         ease: 'power2.inOut',
       });
-      gsap.to(group, { rotation: -12, y: 4, duration, ease: 'power2.out' });
-      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 210, cy: 48 }, opacity: 0.7, duration });
+      gsap.to(headTilt, { rotation: -62, duration, ease: 'power2.inOut' });
+      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 206, cy: 68 }, opacity: 0.75, duration });
+      if (windLines) gsap.to(windLines, { opacity: 1, duration });
     } else if (mode === 'track') {
       gsap.to(petalNodes, {
         scaleY: 1,
@@ -66,8 +87,9 @@ export const HowItWorks: React.FC = () => {
         duration,
         ease: 'power2.out',
       });
-      gsap.to(group, { rotation: 18, y: -4, duration, ease: 'power2.inOut' });
-      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 248, cy: 52 }, opacity: 1, duration });
+      gsap.to(headTilt, { rotation: 26, duration, ease: 'power2.inOut' });
+      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 238, cy: 92 }, opacity: 1, duration });
+      if (windLines) gsap.to(windLines, { opacity: 0, duration: duration * 0.6 });
     } else {
       // 'open'
       gsap.to(petalNodes, {
@@ -77,18 +99,20 @@ export const HowItWorks: React.FC = () => {
         opacity: 1,
         duration,
         ease: 'back.out(1.2)',
-        stagger: instant || prefersReducedMotion ? 0 : 0.03,
+        stagger,
       });
-      gsap.to(group, { rotation: 0, y: 0, duration, ease: 'power2.out' });
-      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 150, cy: 36 }, opacity: 1, duration });
+      gsap.to(headTilt, { rotation: 0, duration, ease: 'power2.out' });
+      if (sunOrb) gsap.to(sunOrb, { attr: { cx: 150, cy: 54 }, opacity: 1, duration });
+      if (windLines) gsap.to(windLines, { opacity: 0, duration: duration * 0.6 });
     }
   };
 
   // GSAP + ScrollTrigger solely for the flower-petal opening animation
   useEffect(() => {
     const stage = stageRef.current;
+    const headTilt = headTiltRef.current;
     const group = petalsGroupRef.current;
-    if (!stage || !group) return;
+    if (!stage || !headTilt || !group) return;
 
     if (prefersReducedMotion) {
       animatePetalsTo('open', true);
@@ -97,30 +121,34 @@ export const HowItWorks: React.FC = () => {
 
     const ctx = gsap.context(() => {
       const petalNodes = group.querySelectorAll<SVGGElement>('[data-petal]');
+      gsap.set(headTilt, { transformOrigin: '50% 50%', rotation: 0 });
       gsap.set(petalNodes, {
         transformOrigin: '50% 100%',
-        scaleY: 0.45,
-        scaleX: 0.72,
-        rotation: (i: number) => (i % 2 === 0 ? 8 : -8),
+        scaleY: 0.68,
+        scaleX: 0.78,
+        rotation: (i: number) => (i % 2 === 0 ? 3.5 : -3.5),
       });
 
-      gsap.to(petalNodes, {
+      scrollTweenRef.current = gsap.to(petalNodes, {
         scaleY: 1,
         scaleX: 1,
         rotation: (i: number) => i * 30,
-        stagger: 0.03,
+        stagger: 0.025,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: stage,
           start: 'top 80%',
-          end: 'center 48%',
-          scrub: 0.6,
+          end: 'center 50%',
+          scrub: 0.5,
           once: true,
         },
       });
     }, stage);
 
-    return () => ctx.revert();
+    return () => {
+      scrollTweenRef.current = null;
+      ctx.revert();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefersReducedMotion]);
 
@@ -132,7 +160,7 @@ export const HowItWorks: React.FC = () => {
   return (
     <section
       id="how-it-works"
-      className="py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
+      className="py-16 sm:py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -145,7 +173,7 @@ export const HowItWorks: React.FC = () => {
           {/* Interactive GSAP Flower Petal Opening Stage */}
           <div
             ref={stageRef}
-            className="lg:col-span-5 rounded-3xl border border-forest/15 dark:border-lightgreen/20 bg-white dark:bg-navy p-6 sm:p-8 shadow-soft dark:shadow-soft-dark lg:sticky lg:top-24"
+            className="lg:col-span-5 rounded-3xl border border-forest/15 dark:border-lightgreen/20 bg-white dark:bg-navy p-5 sm:p-8 shadow-soft dark:shadow-soft-dark lg:sticky lg:top-24"
           >
             <div className="mb-4">
               <h3 className="text-lg font-bold text-navy dark:text-softwhite">
@@ -156,16 +184,16 @@ export const HowItWorks: React.FC = () => {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-gradient-to-b from-lightgreen/60 to-softwhite dark:from-navy-deep dark:to-forest/30 border border-forest/10 dark:border-lightgreen/15 p-4">
+            <div className="rounded-2xl bg-gradient-to-b from-lightgreen/60 to-softwhite dark:from-navy-deep dark:to-forest/30 border border-forest/10 dark:border-lightgreen/15 p-3 sm:p-4 overflow-hidden">
               <svg
-                viewBox="0 0 300 240"
-                className="w-full h-auto max-h-[280px]"
+                viewBox="0 0 300 260"
+                className="w-full h-auto max-h-[290px]"
                 role="img"
                 aria-label={t('howItWorks.petalAnimationTitle')}
               >
                 {/* Sun path arc */}
                 <path
-                  d="M32 175 A118 118 0 0 1 268 175"
+                  d="M28 176 A122 122 0 0 1 272 176"
                   fill="none"
                   stroke="currentColor"
                   strokeDasharray="4 4"
@@ -175,59 +203,104 @@ export const HowItWorks: React.FC = () => {
                 <circle
                   ref={sunOrbRef}
                   cx="150"
-                  cy="36"
+                  cy="54"
                   r="11"
                   fill="#FFC928"
                   stroke="#F28C28"
                   strokeWidth="3"
                 />
 
-                {/* Ground & pedestal */}
+                {/* Wind safety indicator lines (visible during wind protection mode) */}
+                <g ref={windLinesRef} opacity="0" className="text-orange-warm">
+                  <path
+                    d="M26 116 Q48 110 68 116 T100 116"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M18 132 Q42 126 62 132 T92 132"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M32 148 Q52 143 70 148 T98 148"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </g>
+
+                {/* Ground & anchored central pedestal mast */}
                 <line
-                  x1="36"
-                  y1="214"
-                  x2="264"
-                  y2="214"
+                  x1="34"
+                  y1="234"
+                  x2="266"
+                  y2="234"
                   className="stroke-forest/25 dark:stroke-lightgreen/25"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
                 <path
-                  d="M138 214 L144 152 L156 152 L162 214 Z"
+                  d="M136 228 L143 152 L157 152 L164 228 Z"
                   className="fill-navy/85 dark:fill-softwhite/85"
                 />
                 <rect
-                  x="130"
-                  y="209"
-                  width="40"
+                  x="128"
+                  y="228"
+                  width="44"
                   height="6"
                   rx="2"
                   className="fill-forest dark:fill-solar"
                 />
+                {/* Mast top collar joint */}
+                <rect
+                  x="141"
+                  y="149"
+                  width="18"
+                  height="6"
+                  rx="3"
+                  className="fill-forest dark:fill-solar"
+                />
 
-                {/* 12 GSAP animated solar petals */}
-                <g ref={petalsGroupRef} transform="translate(150 132)">
-                  {PETAL_ANGLES.map((angle, idx) => (
-                    <g key={angle} data-petal={idx}>
-                      <path
-                        d="M0 -68 C10 -52 10 -22 0 -14 C-10 -22 -10 -52 0 -68Z"
-                        fill={idx % 2 === 0 ? '#102A43' : '#123C2F'}
-                        stroke="#FFC928"
-                        strokeWidth="1.1"
-                      />
-                      <line
-                        x1="0"
-                        y1="-60"
-                        x2="0"
-                        y2="-22"
-                        stroke="#FFC928"
-                        strokeOpacity="0.55"
-                        strokeWidth="0.9"
-                      />
+                {/* Static translation group permanently anchored at top of mast (150, 152) */}
+                <g transform="translate(150 152)">
+                  {/* Tilting head assembly pivoted strictly around (0, 0) */}
+                  <g ref={headTiltRef}>
+                    {/* Invisible symmetric bounds anchor so 50% 50% always equals (0, 0) */}
+                    <circle cx="0" cy="0" r="64" fill="none" pointerEvents="none" />
+
+                    <g ref={petalsGroupRef}>
+                      {PETAL_ANGLES.map((angle, idx) => (
+                        <g key={angle} data-petal={idx}>
+                          {/* Petal base extends cleanly to (0, 0) so 50% 100% pivots at hub center */}
+                          <path
+                            d="M0 -62 C9 -48 9 -18 0 0 C-9 -18 -9 -48 0 -62Z"
+                            fill={idx % 2 === 0 ? '#102A43' : '#123C2F'}
+                            stroke="#FFC928"
+                            strokeWidth="1.1"
+                          />
+                          <line
+                            x1="0"
+                            y1="-55"
+                            x2="0"
+                            y2="-16"
+                            stroke="#FFC928"
+                            strokeOpacity="0.55"
+                            strokeWidth="0.9"
+                          />
+                        </g>
+                      ))}
                     </g>
-                  ))}
-                  <circle r="11" fill="#FFC928" stroke="#102A43" strokeWidth="2.5" />
-                  <circle r="4" fill="#F28C28" />
+
+                    {/* Solar flower hub cap anchored over the mast collar */}
+                    <circle cx="0" cy="0" r="12" fill="#FFC928" stroke="#102A43" strokeWidth="2.5" />
+                    <circle cx="0" cy="0" r="4.5" fill="#F28C28" />
+                  </g>
                 </g>
               </svg>
             </div>
@@ -260,9 +333,9 @@ export const HowItWorks: React.FC = () => {
               {steps.map((step) => (
                 <li
                   key={step.number}
-                  className="flex gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white/95 dark:bg-navy-light/55 border border-forest/10 dark:border-lightgreen/15 shadow-sm"
+                  className="flex gap-3.5 sm:gap-5 p-4 sm:p-6 rounded-2xl bg-white/95 dark:bg-navy-light/55 border border-forest/10 dark:border-lightgreen/15 shadow-sm"
                 >
-                  <div className="shrink-0 w-12 h-12 rounded-2xl bg-forest text-solar dark:bg-solar dark:text-navy font-extrabold text-base flex items-center justify-center">
+                  <div className="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-forest text-solar dark:bg-solar dark:text-navy font-extrabold text-sm sm:text-base flex items-center justify-center">
                     {step.number}
                   </div>
                   <div>
@@ -338,7 +411,7 @@ const DiagramCard: React.FC<DiagramCardProps> = ({ icon, title, description, typ
           {description}
         </p>
         {/* Minimal inline technical schematic */}
-        <svg viewBox="0 0 120 26" className="w-full h-6 mt-2 text-forest dark:text-solar" aria-hidden="true">
+        <svg viewBox="0 0 120 26" className="w-full h-6 mt-2 text-forest dark:text-solar rtl:-scale-x-100" aria-hidden="true">
           {type === 'horizontal' && (
             <>
               <ellipse cx="60" cy="15" rx="44" ry="7" fill="none" stroke="currentColor" strokeDasharray="3 3" strokeWidth="1.2" />

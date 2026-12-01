@@ -27,7 +27,7 @@ export const Performance: React.FC = () => {
   return (
     <section
       id="performance"
-      className="py-20 lg:py-28 bg-lightgreen/35 dark:bg-navy border-y border-forest/10 dark:border-lightgreen/10"
+      className="py-16 sm:py-20 lg:py-28 bg-lightgreen/35 dark:bg-navy border-y border-forest/10 dark:border-lightgreen/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -43,7 +43,7 @@ export const Performance: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
-            className="lg:col-span-5 rounded-3xl bg-forest text-softwhite dark:bg-navy-deep border border-lightgreen/20 p-7 sm:p-9 flex flex-col justify-between shadow-soft dark:shadow-soft-dark"
+            className="lg:col-span-5 rounded-3xl bg-forest text-softwhite dark:bg-navy-deep border border-lightgreen/20 p-6 sm:p-8 lg:p-9 flex flex-col justify-between shadow-soft dark:shadow-soft-dark"
           >
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-solar/20 text-solar text-xs font-semibold mb-6">
@@ -51,8 +51,8 @@ export const Performance: React.FC = () => {
                 <span>{t('performance.powerCard.label')}</span>
               </div>
 
-              <div className="flex items-baseline gap-2.5 my-2" dir="ltr">
-                <span className="text-5xl sm:text-6xl font-extrabold text-solar tracking-tight">
+              <div className="flex items-baseline gap-2.5 my-2">
+                <span className="text-5xl sm:text-6xl font-extrabold text-solar tracking-tight" dir="ltr">
                   <AnimatedCounter end={2.5} decimals={1} duration={1.5} />
                 </span>
                 <span className="text-2xl font-bold text-lightgreen">
@@ -69,7 +69,7 @@ export const Performance: React.FC = () => {
                   whileInView={{ width: '78%' }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: prefersReducedMotion ? 0 : 1.2, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-gradient-to-r from-solar to-orange-warm"
+                  className="h-full rounded-full bg-gradient-to-r rtl:bg-gradient-to-l from-solar to-orange-warm"
                 />
               </div>
               <p className="text-sm text-lightgreen/90 leading-relaxed">

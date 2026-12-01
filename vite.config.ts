@@ -12,7 +12,7 @@ export default defineConfig({
           vendor: ['react', 'react-dom', 'i18next', 'react-i18next'],
           motion: ['framer-motion', 'lenis'],
           gsap: ['gsap'],
-          media: ['swiper', 'yet-another-react-lightbox'],
+          media: ['yet-another-react-lightbox'],
         },
       },
     },

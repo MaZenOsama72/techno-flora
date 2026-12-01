@@ -9,7 +9,7 @@ Official bilingual (English / Arabic RTL) marketing website for **Smart Flower**
 - **Icons:** Lucide React
 - **Animations:** Framer Motion (reveals & micro-interactions), Lenis (smooth scroll), GSAP + ScrollTrigger (flower-petal opening sequence)
 - **Internationalization:** `i18next` + `react-i18next` (EN/AR with full RTL support)
-- **UI Modules:** `react-countup`, `yet-another-react-lightbox`, `swiper`
+- **UI Modules:** `react-countup`, `yet-another-react-lightbox`
 - **Form Delivery:** Web3Forms (`https://api.web3forms.com/submit`)
 
 ---
@@ -70,7 +70,7 @@ Official bilingual (English / Arabic RTL) marketing website for **Smart Flower**
 
 ---
 
-## Updating Content, Images, Videos & Locations
+## Updating Content, Images & Videos
 
 ### 1. Updating Text & Translations
 All visible English and Arabic text is stored in:
@@ -93,7 +93,4 @@ Edit `src/config/site.ts` — it is the single source of truth for:
    - Set `src: '/images/your-file.jpg'` and matching `width` and `height`.
    - For videos, set `mediaType: 'video'` and `videoSrc: '/videos/your-video.mp4'`.
    - For team photography, update `PRODUCT_IMAGES.teamPhoto.src` in `src/config/images.ts`.
-
-### 4. Updating Distribution Locations
-Edit `src/config/locations.ts` and the corresponding labels in `src/locales/en.json` and `src/locales/ar.json` under `distribution.slots`.
 "# techno-flora" 

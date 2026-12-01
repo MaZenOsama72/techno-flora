@@ -134,7 +134,7 @@ export const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
+      className="py-16 sm:py-20 lg:py-28 bg-softwhite dark:bg-navy-deep"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -150,7 +150,7 @@ export const Contact: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
-            className="lg:col-span-5 rounded-3xl bg-forest text-softwhite dark:bg-navy border border-lightgreen/15 p-7 sm:p-9 shadow-soft dark:shadow-soft-dark space-y-6"
+            className="lg:col-span-5 rounded-3xl bg-forest text-softwhite dark:bg-navy border border-lightgreen/15 p-5 sm:p-8 lg:p-9 shadow-soft dark:shadow-soft-dark space-y-6"
           >
             <div>
               <h3 className="text-2xl font-bold text-softwhite mb-2">
@@ -231,7 +231,7 @@ export const Contact: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.45, delay: prefersReducedMotion ? 0 : 0.08 }}
-            className="lg:col-span-7 rounded-3xl bg-white dark:bg-navy border border-forest/15 dark:border-lightgreen/20 p-6 sm:p-9 shadow-soft dark:shadow-soft-dark"
+            className="lg:col-span-7 rounded-3xl bg-white dark:bg-navy border border-forest/15 dark:border-lightgreen/20 p-5 sm:p-8 lg:p-9 shadow-soft dark:shadow-soft-dark"
           >
             <h3 className="text-2xl font-bold text-navy dark:text-softwhite mb-6">
               {t('contact.form.title')}
@@ -440,7 +440,7 @@ export const Contact: React.FC = () => {
                   variant="primary"
                   size="lg"
                   disabled={submitState === 'submitting'}
-                  className="w-full sm:w-auto min-w-[200px]"
+                  className="w-full sm:w-auto sm:min-w-[210px]"
                 >
                   {submitState === 'submitting' ? (
                     <>

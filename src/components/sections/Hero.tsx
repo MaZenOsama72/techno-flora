@@ -21,7 +21,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100svh-5rem)] flex items-center overflow-hidden bg-softwhite dark:bg-navy-deep py-12 sm:py-16 lg:py-20"
+      className="relative min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] flex items-center overflow-hidden bg-softwhite dark:bg-navy-deep py-10 sm:py-16 lg:py-20"
     >
       {/* Subtle atmospheric sunlight backdrop */}
       <div
@@ -45,10 +45,10 @@ export const Hero: React.FC = () => {
             </motion.div>
 
             <motion.div {...fadeUp(0.08)} className="space-y-3">
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-forest dark:text-solar">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-forest dark:text-solar">
                 {t('common.brandLine')}
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy dark:text-softwhite leading-[1.12]">
+              <h1 className="text-[1.95rem] min-[375px]:text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-6xl font-extrabold text-navy dark:text-softwhite leading-[1.14]">
                 {t('hero.headline')}
               </h1>
             </motion.div>
@@ -60,12 +60,12 @@ export const Hero: React.FC = () => {
               {t('hero.subtext')}
             </motion.p>
 
-            <motion.div {...fadeUp(0.24)} className="flex flex-wrap items-center gap-3.5 pt-1">
-              <Button href="#contact" variant="primary" size="lg">
+            <motion.div {...fadeUp(0.24)} className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
+              <Button href="#contact" variant="primary" size="lg" className="w-full sm:w-auto">
                 <span>{t('hero.primaryCta')}</span>
                 <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
               </Button>
-              <Button href="#about" variant="outline" size="lg">
+              <Button href="#about" variant="outline" size="lg" className="w-full sm:w-auto">
                 <span>{t('hero.secondaryCta')}</span>
                 <ArrowDownRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
               </Button>
@@ -74,26 +74,26 @@ export const Hero: React.FC = () => {
             {/* Verified system metrics strip */}
             <motion.div
               {...fadeUp(0.32)}
-              className="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-forest/15 dark:border-lightgreen/15 max-w-lg"
+              className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-forest/15 dark:border-lightgreen/15 max-w-lg"
             >
-              <div>
-                <p className="text-xl sm:text-2xl font-extrabold text-forest dark:text-solar">
+              <div className="min-w-0">
+                <p className="text-lg sm:text-2xl font-extrabold text-forest dark:text-solar">
                   {t('hero.highlights.petalsValue')}
                 </p>
                 <p className="text-xs sm:text-sm text-navy/75 dark:text-lightgreen/80">
                   {t('hero.highlights.petalsLabel')}
                 </p>
               </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-extrabold text-forest dark:text-solar">
+              <div className="min-w-0">
+                <p className="text-lg sm:text-2xl font-extrabold text-forest dark:text-solar">
                   {t('hero.highlights.trackingValue')}
                 </p>
                 <p className="text-xs sm:text-sm text-navy/75 dark:text-lightgreen/80">
                   {t('hero.highlights.trackingLabel')}
                 </p>
               </div>
-              <div>
-                <p className="text-xl sm:text-2xl font-extrabold text-forest dark:text-solar">
+              <div className="min-w-0">
+                <p className="text-lg sm:text-2xl font-extrabold text-forest dark:text-solar">
                   {t('hero.highlights.capacityValue')}
                 </p>
                 <p className="text-xs sm:text-sm text-navy/75 dark:text-lightgreen/80">

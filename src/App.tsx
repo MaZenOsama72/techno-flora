@@ -1,8 +1,9 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { MessageCircle } from 'lucide-react';
 import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/sections/Hero';
+import { BackToTop } from './components/ui/BackToTop';
 import { getWhatsAppUrl } from './config/site';
 import { useLanguage } from './hooks/useLanguage';
 
@@ -34,12 +35,6 @@ const Gallery = lazy(() =>
 const Team = lazy(() =>
   import('./components/sections/Team').then((m) => ({ default: m.Team })),
 );
-const Distribution = lazy(() =>
-  import('./components/sections/Distribution').then((m) => ({ default: m.Distribution })),
-);
-const Testimonials = lazy(() =>
-  import('./components/sections/Testimonials').then((m) => ({ default: m.Testimonials })),
-);
 const Contact = lazy(() =>
   import('./components/sections/Contact').then((m) => ({ default: m.Contact })),
 );
@@ -55,6 +50,7 @@ const SectionPlaceholder: React.FC = () => (
 
 export function App() {
   const { language, t } = useLanguage();
+  const lenisRef = useRef<Lenis | null>(null);
 
   // Initialize Lenis smooth scrolling while respecting prefers-reduced-motion
   useEffect(() => {
@@ -68,6 +64,7 @@ export function App() {
       smoothWheel: true,
       touchMultiplier: 1.2,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -76,9 +73,21 @@ export function App() {
     };
     rafId = window.requestAnimationFrame(raf);
 
+    const handleDrawerToggle = (event: Event) => {
+      const detail = (event as CustomEvent<{ open: boolean }>).detail;
+      if (detail?.open) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+    window.addEventListener('techno-flora:drawer-toggle', handleDrawerToggle);
+
     return () => {
+      window.removeEventListener('techno-flora:drawer-toggle', handleDrawerToggle);
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
@@ -94,12 +103,25 @@ export function App() {
       void import('./components/sections/Performance');
       void import('./components/sections/Gallery');
       void import('./components/sections/Team');
-      void import('./components/sections/Distribution');
-      void import('./components/sections/Testimonials');
       void import('./components/sections/Contact');
       void import('./components/layout/Footer');
     }, 350);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  const handleScrollTop = useCallback(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (lenisRef.current && !prefersReduced) {
+      lenisRef.current.scrollTo(0, { duration: 1.0 });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+    }
   }, []);
 
   return (
@@ -119,8 +141,6 @@ export function App() {
           <Performance />
           <Gallery />
           <Team />
-          <Distribution />
-          <Testimonials />
           <Contact />
         </Suspense>
       </main>
@@ -129,13 +149,15 @@ export function App() {
         <Footer />
       </Suspense>
 
+      <BackToTop onScrollTop={handleScrollTop} />
+
       {/* Floating WhatsApp CTA across all screens */}
       <a
         href={getWhatsAppUrl(language)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('common.whatsappFloatLabel')}
-        className="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 min-h-[48px] px-4 py-3 rounded-full bg-forest text-softwhite dark:bg-solar dark:text-navy shadow-xl hover:scale-105 transition-transform border border-solar/50 dark:border-navy/20 safe-bottom"
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] end-4 sm:end-5 z-40 inline-flex items-center gap-2 min-h-[48px] px-4 py-3 rounded-full bg-forest text-softwhite dark:bg-solar dark:text-navy shadow-xl hover:scale-105 transition-transform border border-solar/50 dark:border-navy/20"
       >
         <MessageCircle className="w-5 h-5 text-solar dark:text-navy shrink-0" aria-hidden="true" />
         <span className="hidden sm:inline text-sm font-bold">{t('contact.labels.whatsapp')}</span>
