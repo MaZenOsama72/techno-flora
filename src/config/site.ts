@@ -28,7 +28,6 @@ export const SITE_CONFIG = {
     { id: 'features', labelKey: 'nav.features' },
     { id: 'specs', labelKey: 'nav.specs' },
     { id: 'applications', labelKey: 'nav.applications' },
-    { id: 'gallery', labelKey: 'nav.gallery' },
     { id: 'team', labelKey: 'nav.team' },
     { id: 'contact', labelKey: 'nav.contact' },
   ] as NavItem[],

@@ -29,9 +29,6 @@ const Comparison = lazy(() =>
 const Performance = lazy(() =>
   import('./components/sections/Performance').then((m) => ({ default: m.Performance })),
 );
-const Gallery = lazy(() =>
-  import('./components/sections/Gallery').then((m) => ({ default: m.Gallery })),
-);
 const Team = lazy(() =>
   import('./components/sections/Team').then((m) => ({ default: m.Team })),
 );
@@ -101,7 +98,6 @@ export function App() {
       void import('./components/sections/Applications');
       void import('./components/sections/Comparison');
       void import('./components/sections/Performance');
-      void import('./components/sections/Gallery');
       void import('./components/sections/Team');
       void import('./components/sections/Contact');
       void import('./components/layout/Footer');
@@ -139,7 +135,6 @@ export function App() {
           <Applications />
           <Comparison />
           <Performance />
-          <Gallery />
           <Team />
           <Contact />
         </Suspense>

@@ -30,7 +30,6 @@
     "features": "Features",
     "specs": "Specifications",
     "applications": "Applications",
-    "gallery": "Gallery",
     "team": "Our Team",
     "contact": "Contact"
   },
@@ -40,7 +39,7 @@
     "sideViewAlt": "Side angle view of the Smart Flower dual-axis solar tracker mounted on its pedestal base",
     "trackingMechanismAlt": "Smart Flower angled orientation illustrating dual-axis horizontal and vertical solar tracking",
     "comingSoonAlt": "Smart Flower visual placeholder — image coming soon",
-    "teamPhotoAlt": "Techno Flora engineering team placeholder"
+    "teamPhotoAlt": "Techno Flora team with the Smart Flower prototype"
   },
   "hero": {
     "badge": "Smart Solar Flower • Egypt",
@@ -321,34 +320,6 @@
         "description": "Combines smart sensors, automatic protection, and biomimetic design to encourage broader adoption of solar technology."
       }
     ]
-  },
-  "gallery": {
-    "eyebrow": "Product Gallery",
-    "title": "Explore Smart Flower From Every Angle",
-    "subtitle": "View real product imagery and upcoming media categories across every stage of operation.",
-    "categories": {
-      "all": "All Media",
-      "overview": "Product Overview",
-      "openPetals": "Open Petals",
-      "closedPetals": "Closed Petals",
-      "sideView": "Side View",
-      "trackingMechanism": "Solar Tracking Mechanism",
-      "installation": "Installation",
-      "demonstration": "Project Demonstration",
-      "videos": "Real Operating Videos"
-    },
-    "items": {
-      "overview": "Smart Flower — Full Open Product Overview",
-      "openPetals": "12 Photovoltaic Petals in Open Position",
-      "closedPetals": "Closed Petals Resting Posture — Image coming soon",
-      "sideView": "Side View & Ground Pedestal Architecture",
-      "trackingMechanism": "Dual-Axis Tracking & Tilted Orientation",
-      "installation": "Site Installation Process — Image coming soon",
-      "demonstration": "Live Project Demonstration — Image coming soon",
-      "videos": "Real Operating Videos — Video coming soon"
-    },
-    "openLightbox": "Inspect full view",
-    "emptyCategory": "No items in this category yet."
   },
   "team": {
     "eyebrow": "About Techno Flora",

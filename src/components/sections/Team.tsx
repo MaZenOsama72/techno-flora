@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Compass, Eye, ImageOff, Target } from 'lucide-react';
+import { Compass, Eye, Target } from 'lucide-react';
 import { PRODUCT_IMAGES } from '../../config/images';
 import { useLanguage } from '../../hooks/useLanguage';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -21,7 +21,7 @@ export const Team: React.FC = () => {
           subtitle={t('team.subtitle')}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Mission & Vision Cards */}
           <div className="lg:col-span-6 flex flex-col gap-5 justify-between">
             <motion.div
@@ -57,7 +57,7 @@ export const Team: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Team Photo or Branded Placeholder */}
+          {/* Team Photo */}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -65,29 +65,15 @@ export const Team: React.FC = () => {
             transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
             className="lg:col-span-6 rounded-3xl overflow-hidden border border-forest/15 dark:border-lightgreen/20 bg-white dark:bg-navy-deep shadow-soft dark:shadow-soft-dark flex flex-col"
           >
-            {PRODUCT_IMAGES.teamPhoto.src ? (
-              <img
-                src={PRODUCT_IMAGES.teamPhoto.src}
-                width={PRODUCT_IMAGES.teamPhoto.width}
-                height={PRODUCT_IMAGES.teamPhoto.height}
-                alt={t(PRODUCT_IMAGES.teamPhoto.altKey)}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="flex-1 min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center text-center p-8 bg-gradient-to-br from-lightgreen/50 to-softwhite dark:from-navy-deep dark:to-forest/30">
-                <div className="w-16 h-16 rounded-2xl bg-forest/10 dark:bg-solar/15 text-forest dark:text-solar flex items-center justify-center mb-4">
-                  <ImageOff className="w-7 h-7" aria-hidden="true" />
-                </div>
-                <p className="text-lg font-bold text-navy dark:text-softwhite">
-                  {t('team.photoPlaceholder')}
-                </p>
-                <p className="text-sm text-navy/70 dark:text-lightgreen/80 mt-1.5 max-w-sm">
-                  {t('common.imageComingSoon')}
-                </p>
-              </div>
-            )}
+            <img
+              src={PRODUCT_IMAGES.teamPhoto.src}
+              width={PRODUCT_IMAGES.teamPhoto.width}
+              height={PRODUCT_IMAGES.teamPhoto.height}
+              alt={t(PRODUCT_IMAGES.teamPhoto.altKey)}
+              loading="lazy"
+              decoding="async"
+              className="w-full aspect-[16/10] object-cover object-[46%_42%]"
+            />
             <div className="px-6 py-4 bg-white dark:bg-navy-light/60 border-t border-forest/10 dark:border-lightgreen/15 flex items-center justify-between text-xs sm:text-sm">
               <span className="font-bold text-forest dark:text-solar flex items-center gap-2">
                 <Compass className="w-4 h-4" aria-hidden="true" />
